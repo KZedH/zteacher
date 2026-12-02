@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "zteacher",
+  "project_id": "e2c0e719-32c5-4f99-ac43-8d7669d376f3"
+}
