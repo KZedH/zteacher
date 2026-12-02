@@ -54,6 +54,18 @@ this file. Read each source before you cite it, and cite its section.
 4. Merge to `main` with a fast forward only:
    `git merge --ff-only <task>`.
 
+## Repo boundary
+
+- Edit only the zteacher repo. Each worktree of zteacher counts as
+  the same repo.
+- For a change in a different repo, file a ticket in that repo with
+  `xrepo file`. Then start a worker with `xrepo dispatch`, and wait
+  with `xrepo wait`.
+- A worker of an xrepo ticket in zteacher finishes with the steps of
+  the Workflow section. Then it starts `xrepo done <id>`.
+- The steps and the ticket contract are in
+  `/Users/kenan/code/agents/docs/xrepo.md`.
+
 ## Operate the hosts
 
 - pi: `pi -e <zteacher>/extension`, then `/teacher` in the project.
