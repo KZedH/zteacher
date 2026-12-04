@@ -31,3 +31,9 @@ dist/
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# bv (b9s) local config and caches
+.bv/
+
+# Task worktrees
+.worktrees/

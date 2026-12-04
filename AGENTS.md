@@ -51,8 +51,7 @@ this file. Read each source before you cite it, and cite its section.
    course state check on `examples/.zteacher/`, and the graph
    renderer check.
 3. When the gate fails, correct the code and commit again.
-4. Merge to `main` with a fast forward only:
-   `git merge --ff-only <task>`.
+4. Finish with the steps of the Merge queue section.
 
 ## Repo boundary
 
@@ -75,3 +74,22 @@ this file. Read each source before you cite it, and cite its section.
 - Claude Code: `<zteacher>/claude-mod/setup.py <project>`. Operate
   `setup.py` again after a change to `docs/voice.md`, because the
   segment holds a copy of its text.
+
+## Merge queue
+
+The merge queue (`zmerge`) moves `main`. `.zmerge.toml` holds its
+config. Agents do not merge into `main`, and do not push `main`.
+
+1. Do each task in a worktree on its own branch.
+2. At the end of the task, rebase the branch onto `main`. `main`
+   has no merge commits.
+3. Commit, and start `zmerge mark` in the worktree. `mark` runs the
+   gate, pushes the branch when `origin` exists, and marks it. The
+   task is complete only when `mark` prints `ready`.
+4. When `main` moves before the queue merges the branch, the queue
+   sends one notification. Rebase the branch onto `main` in a new
+   branch, and mark that branch. `mark` does not replace a pushed
+   branch.
+
+`zmerge status` shows the queue. `zmerge run`, `zmerge install`,
+and `zmerge uninstall` are for the user only.
